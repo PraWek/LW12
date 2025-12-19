@@ -1,0 +1,29 @@
+@page "{id:int}"
+@model CellularCompany.Pages.Customers.DeleteModel
+@{
+    ViewData["Title"] = "Удалить клиента";
+}
+
+<h1>Удалить клиента</h1>
+
+<div class="card">
+    <p style="margin-bottom: 1rem; color: #e74c3c;">Вы уверены, что хотите удалить этого клиента?</p>
+    <div class="detail-row">
+        <span class="detail-label">ID:</span>
+        <span class="detail-value">@Model.Customer.Id</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">ФИО:</span>
+        <span class="detail-value">@Model.Customer.FullName</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Телефон:</span>
+        <span class="detail-value">@Model.Customer.PhoneNumber</span>
+    </div>
+    <form method="post">
+        <div class="form-actions" style="margin-top: 1.5rem;">
+            <button type="submit" class="btn btn-danger">Удалить</button>
+            <a href="/Customers" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>

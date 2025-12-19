@@ -1,0 +1,51 @@
+@page
+@model CellularCompany.Pages.Plans.CreateModel
+@{
+    ViewData["Title"] = "Добавить тариф";
+}
+
+<h1>Добавить тарифный план</h1>
+
+<div class="card">
+    <form method="post">
+        <div class="form-group">
+            <label asp-for="Plan.Name"></label>
+            <input asp-for="Plan.Name" />
+            <span asp-validation-for="Plan.Name" class="validation-message"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Plan.Description"></label>
+            <textarea asp-for="Plan.Description" rows="3"></textarea>
+            <span asp-validation-for="Plan.Description" class="validation-message"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Plan.MonthlyPrice"></label>
+            <input asp-for="Plan.MonthlyPrice" type="number" step="0.01" />
+            <span asp-validation-for="Plan.MonthlyPrice" class="validation-message"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Plan.Minutes"></label>
+            <input asp-for="Plan.Minutes" type="number" />
+            <span asp-validation-for="Plan.Minutes" class="validation-message"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Plan.DataGb"></label>
+            <input asp-for="Plan.DataGb" type="number" />
+            <span asp-validation-for="Plan.DataGb" class="validation-message"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Plan.Sms"></label>
+            <input asp-for="Plan.Sms" type="number" />
+            <span asp-validation-for="Plan.Sms" class="validation-message"></span>
+        </div>
+        <div class="form-group">
+            <label>
+                <input asp-for="Plan.IsActive" type="checkbox" /> Активен
+            </label>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">Сохранить</button>
+            <a href="/Plans" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>

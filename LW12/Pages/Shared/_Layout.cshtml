@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Сотовая компания</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a class="brand" href="/">Сотовая компания</a>
+                <ul class="nav-links">
+                    <li><a href="/Customers">Клиенты</a></li>
+                    <li><a href="/Plans">Тарифы</a></li>
+                    <li><a href="/Contracts">Контракты</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Сотовая компания</p>
+        </div>
+    </footer>
+</body>
+</html>

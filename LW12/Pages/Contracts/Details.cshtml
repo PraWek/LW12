@@ -1,0 +1,51 @@
+@page "{id:int}"
+@model CellularCompany.Pages.Contracts.DetailsModel
+@{
+    ViewData["Title"] = "Информация о контракте";
+}
+
+<h1>Информация о контракте</h1>
+
+<div class="card">
+    <div class="detail-row">
+        <span class="detail-label">ID:</span>
+        <span class="detail-value">@Model.Contract.Id</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Номер контракта:</span>
+        <span class="detail-value">@Model.Contract.ContractNumber</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Клиент:</span>
+        <span class="detail-value">@Model.Contract.Customer?.FullName</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Тарифный план:</span>
+        <span class="detail-value">@Model.Contract.Plan?.Name</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Дата начала:</span>
+        <span class="detail-value">@Model.Contract.StartDate.ToString("dd.MM.yyyy")</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Дата окончания:</span>
+        <span class="detail-value">@Model.Contract.EndDate?.ToString("dd.MM.yyyy")</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Статус:</span>
+        <span class="detail-value">
+            @if (Model.Contract.IsActive)
+            {
+                <span class="badge badge-success">Активен</span>
+            }
+            else
+            {
+                <span class="badge badge-danger">Неактивен</span>
+            }
+        </span>
+    </div>
+    <div class="form-actions" style="margin-top: 1.5rem;">
+        <a href="/Contracts/Edit/@Model.Contract.Id" class="btn btn-secondary">Изменить</a>
+        <a href="/Contracts" class="btn btn-primary">К списку</a>
+    </div>
+</div>

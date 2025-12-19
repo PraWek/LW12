@@ -1,0 +1,45 @@
+@page
+@model CellularCompany.Pages.Customers.IndexModel
+@{
+    ViewData["Title"] = "Клиенты";
+}
+
+<div class="page-header">
+    <h1>Клиенты</h1>
+    <a href="/Customers/Create" class="btn btn-success">Добавить клиента</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>ФИО</th>
+            <th>Телефон</th>
+            <th>Email</th>
+            <th>Дата регистрации</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var customer in Model.Customers)
+        {
+            <tr>
+                <td>@customer.Id</td>
+                <td>@customer.FullName</td>
+                <td>@customer.PhoneNumber</td>
+                <td>@customer.Email</td>
+                <td>@customer.RegistrationDate.ToString("dd.MM.yyyy")</td>
+                <td class="action-links">
+                    <a href="/Customers/Details/@customer.Id" class="btn btn-primary">Просмотр</a>
+                    <a href="/Customers/Edit/@customer.Id" class="btn btn-secondary">Изменить</a>
+                    <a href="/Customers/Delete/@customer.Id" class="btn btn-danger">Удалить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Customers.Any())
+{
+    <p>Клиенты не найдены. <a href="/Customers/Create">Добавить первого клиента</a></p>
+}

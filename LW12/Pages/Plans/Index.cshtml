@@ -1,0 +1,58 @@
+@page
+@model CellularCompany.Pages.Plans.IndexModel
+@{
+    ViewData["Title"] = "Тарифные планы";
+}
+
+<div class="page-header">
+    <h1>Тарифные планы</h1>
+    <a href="/Plans/Create" class="btn btn-success">Добавить тариф</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Цена (руб/мес)</th>
+            <th>Минуты</th>
+            <th>Интернет (ГБ)</th>
+            <th>SMS</th>
+            <th>Статус</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var plan in Model.Plans)
+        {
+            <tr>
+                <td>@plan.Id</td>
+                <td>@plan.Name</td>
+                <td>@plan.MonthlyPrice.ToString("N2")</td>
+                <td>@plan.Minutes</td>
+                <td>@plan.DataGb</td>
+                <td>@plan.Sms</td>
+                <td>
+                    @if (plan.IsActive)
+                    {
+                        <span class="badge badge-success">Активен</span>
+                    }
+                    else
+                    {
+                        <span class="badge badge-danger">Неактивен</span>
+                    }
+                </td>
+                <td class="action-links">
+                    <a href="/Plans/Details/@plan.Id" class="btn btn-primary">Просмотр</a>
+                    <a href="/Plans/Edit/@plan.Id" class="btn btn-secondary">Изменить</a>
+                    <a href="/Plans/Delete/@plan.Id" class="btn btn-danger">Удалить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Plans.Any())
+{
+    <p>Тарифы не найдены. <a href="/Plans/Create">Добавить первый тариф</a></p>
+}

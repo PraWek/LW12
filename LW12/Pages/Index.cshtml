@@ -1,0 +1,30 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="page-header">
+    <h1>Система управления сотовой компанией</h1>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+    <div class="card">
+        <h2>Клиенты</h2>
+        <p>Управление клиентами компании</p>
+        <p style="margin: 1rem 0; font-size: 2rem; color: #3498db;">@Model.CustomerCount</p>
+        <a href="/Customers" class="btn btn-primary">Перейти</a>
+    </div>
+    <div class="card">
+        <h2>Тарифные планы</h2>
+        <p>Управление тарифами</p>
+        <p style="margin: 1rem 0; font-size: 2rem; color: #27ae60;">@Model.PlanCount</p>
+        <a href="/Plans" class="btn btn-success">Перейти</a>
+    </div>
+    <div class="card">
+        <h2>Контракты</h2>
+        <p>Управление контрактами</p>
+        <p style="margin: 1rem 0; font-size: 2rem; color: #e74c3c;">@Model.ContractCount</p>
+        <a href="/Contracts" class="btn btn-danger">Перейти</a>
+    </div>
+</div>
